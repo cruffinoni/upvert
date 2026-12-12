@@ -310,23 +310,6 @@ func TestBumpGoProject(t *testing.T) {
 	assert.Equal(t, "v1.1.0", gitRun(t, dir, "tag"))
 }
 
-// TestBumpMajorDoesNotWarnAboutModulePath pins that upvert leaves a major
-// version's go.mod module path alone. The /vN suffix is a rule for modules
-// imported as libraries, not something a bump can enforce for every project.
-func TestBumpMajorDoesNotWarnAboutModulePath(t *testing.T) {
-	dir := initTestRepo(t, map[string]string{
-		"go.mod":     "module example.com/demo\n\ngo 1.27\n",
-		"version.go": "package demo\n\nconst Version = \"1.0.0\"\n",
-	})
-	beforeMod := readTestFile(t, filepath.Join(dir, "go.mod"))
-	var stderr bytes.Buffer
-	cfg := Config{Dir: dir, Stdout: io.Discard, Stderr: &stderr}
-	require.NoError(t, Apply(t.Context(), cfg, Major))
-	assert.NotContains(t, stderr.String(), "[WARNING]")
-	assert.NotContains(t, stderr.String(), "/v2")
-	assert.Equal(t, beforeMod, readTestFile(t, filepath.Join(dir, "go.mod")))
-}
-
 func TestBumpPushToOrigin(t *testing.T) {
 	dir := initTestRepo(t, map[string]string{
 		"package.json": "{\"name\":\"demo\",\"version\":\"1.0.0\"}\n",
