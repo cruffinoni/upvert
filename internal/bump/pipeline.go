@@ -9,7 +9,6 @@ import (
 	"github.com/cruffinoni/upvert/internal/changelog"
 	"github.com/cruffinoni/upvert/internal/ecosystem"
 	"github.com/cruffinoni/upvert/internal/fileio"
-	"github.com/cruffinoni/upvert/internal/gomod"
 	"github.com/cruffinoni/upvert/internal/project"
 	"github.com/cruffinoni/upvert/internal/report"
 	"github.com/cruffinoni/upvert/internal/semver"
@@ -526,9 +525,6 @@ func (s *service) run(ctx context.Context) error {
 			return err
 		}
 		s.rep.Changes = append(s.rep.Changes, report.Change{Path: s.cfg.ChangelogFile, Detail: "entry for " + next})
-	}
-	if err := gomod.ValidateModulePath(s.root, next, s.log); err != nil {
-		return err
 	}
 	if preview {
 		s.rep.Release = s.releaseSteps(next, false)

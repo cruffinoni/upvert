@@ -322,7 +322,6 @@ internal/semver           semantic-version parsing and bump arithmetic
 internal/fileio           filesystem queries and atomic content edits
 internal/toml             format-preserving TOML edits and queries
 internal/vcs              git command-line adapter
-internal/gomod            go.mod maintenance
 internal/changelog        changelog entry rendering
 internal/ui               levelled terminal output
 internal/buildinfo        injected release version metadata
