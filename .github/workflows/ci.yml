@@ -34,6 +34,13 @@ jobs:
             printf 'Unformatted Go files:\n%s\n' "$unformatted"
             exit 1
           fi
+      - name: Check Go patch version is not pinned
+        shell: bash
+        run: |
+          if grep -Eq '^(go|toolchain)[[:space:]]+[0-9]+\.[0-9]+\.[0-9]+' go.mod; then
+            echo 'go.mod must not pin a Go patch release; declare a minor version such as "go 1.27".' >&2
+            exit 1
+          fi
 
   native-tests:
     name: checks / native-tests (${{ matrix.os }})
